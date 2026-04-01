@@ -29,18 +29,16 @@ class Solution:
 # https://leetcode.cn/problems/maximum-average-subarray-i/description/
 class Solution:
     def numOfSubarrays(self, arr: List[int], k: int, threshold: int) -> int:
-        s = 0
         cnt = 0
-        ans = -inf
+        sum = 0
         for i, x in enumerate(arr):
-            s += x
+            sum += x
             if i - k + 1 < 0:
                 continue
-            if s // k >= threshold:
+            if sum // k >= threshold:
                 cnt += 1
-            ans = max(cnt, ans)
-            s -= arr[i - k + 1]
-        return ans
+            sum -= arr[i - k + 1]
+        return cnt
 # https://leetcode.cn/problems/number-of-sub-arrays-of-size-k-and-average-greater-than-or-equal-to-threshold/description/
 class Solution:
     def getAverages(self, nums: List[int], k: int) -> List[int]:
